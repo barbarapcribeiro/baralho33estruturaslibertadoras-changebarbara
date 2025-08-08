@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baralho das 33 Estruturas Libertadoras - Change com Bárbara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE066 0%, #FF6B9D 50%, #C44569 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: #2C2C54;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #2C2C54;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            color: #2C2C54;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B9D, #C44569);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #FF9F43, #FFE066);
+            color: #2C2C54;
+        }
+
+        .btn-tertiary {
+            background: linear-gradient(135deg, #6BCF7F, #4834DF);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            width: 400px;
+            height: 600px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            background: white;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-front h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card-front .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .card-back h3 {
+            color: #C44569;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #C44569;
+            padding-bottom: 10px;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #FF6B9D, #C44569);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .participants {
+            background: #FFF3E0;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #FF9F43;
+        }
+
+        .participants strong {
+            color: #FF9F43;
+        }
+
+        .time {
+            background: #F3E5F5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #C44569;
+        }
+
+        .time strong {
+            color: #C44569;
+        }
+
+        .description {
+            flex-grow: 1;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .steps {
+            background: linear-gradient(135deg, #E8F5E8, #F0F8FF);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #6BCF7F;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .steps h4 {
+            color: #4834DF;
+            margin-bottom: 10px;
+        }
+
+        .steps ol {
+            padding-left: 20px;
+        }
+
+        .steps li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #2C2C54;
+            border-radius: 20px;
+            background: transparent;
+            color: #2C2C54;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: #2C2C54;
+            color: #FFE066;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .card-counter {
+            color: #2C2C54;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.4);
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .keyboard-hints {
+            color: #2C2C54;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 350px;
+                height: 500px;
+            }
+
+            .card-face {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Estruturas Libertadoras</h1>
+        <div class="subtitle">por Change com Bárbara</div>
+        <p>Metodologias para engajar e libertar a criatividade de todos</p>
+    </div>
+
+    <div class="card-counter">
+        <span id="counter">Carta 1 de 33</span>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-primary" onclick="drawRandomCard()">🎲 Carta Aleatória</button>
+        <button class="btn btn-secondary" onclick="nextCard()">➡️ Próxima</button>
+        <button class="btn btn-secondary" onclick="prevCard()">⬅️ Anterior</button>
+        <button class="btn btn-tertiary" onclick="toggleFilters()">🔍 Filtrar</button>
+    </div>
+
+    <div class="filters" id="filters" style="display: none;">
+        <button class="filter-btn active" onclick="filterCards('all')">Todas</button>
+        <button class="filter-btn" onclick="filterCards('beginning')">🚀 Início</button>
+        <button class="filter-btn" onclick="filterCards('development')">⚡ Desenvolvimento</button>
+        <button class="filter-btn" onclick="filterCards('closure')">🎯 Fechamento</button>
+        <button class="filter-btn" onclick="filterCards('innovation')">💡 Inovação</button>
+    </div>
+
+    <div class="card-container">
+        <div class="card" id="card" onclick="flipCard()">
+            <div class="card-face card-front">
+                <div class="logo">🌟</div>
+                <h2>Estruturas Libertadoras</h2>
+                <p>Clique para ver a primeira estrutura</p>
+                <div class="flip-hint">👆 Clique para virar</div>
+            </div>
+            <div class="card-face card-back" id="cardContent">
+                <!-- Conteúdo será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <div class="keyboard-hints">
+        💡 Dicas: Use as setas ← → para navegar, Espaço para próxima, R para aleatória, Enter para virar
+    </div>
+
+    <script>
+        const structures = [
+            {
+                name: "1-2-4-All",
+                category: "beginning",
+                participants: "Qualquer número",
+                time: "12 minutos",
+                description: "Gera ideias e engaja todos simultaneamente. Combina geração silenciosa de ideias, conversa em pares, pequenos grupos e discussão em grupo grande.",
+                steps: [
+                    "Silêncio: 1 min para reflexão individual",
+                    "Pares: 2 min para trocar ideias em duplas", 
+                    "Quartetos: 4 min para compartilhar em grupos de 4",
+                    "Todos: 5 min para reportar insights ao grupo todo"
+                ]
+            },
+            {
+                name: "Impromptu Networking",
+                category: "beginning",
+                participants: "Qualquer número",
+                time: "20 minutos",
+                description: "Conecta pessoas rapidamente e constrói relacionamentos. Ideal para o início de eventos ou para quebrar o gelo.",
+                steps: [
+                    "Forme pares aleatórios",
+                    "Cada pessoa responde: 'Que desafio você trouxe?' e 'Que oferta você tem?'",
+                    "3 rodadas de 5 minutos cada",
+                    "Troque de parceiro a cada rodada",
+                    "Compartilhe conexões interessantes com todos"
+                ]
+            },
+            {
+                name: "Nine Whys",
+                category: "development",
+                participants: "8-40 pessoas",
+                time: "20 minutos",
+                description: "Explora o propósito por trás de atividades e projetos através de questionamentos sucessivos.",
+                steps: [
+                    "Comece com uma atividade ou projeto",
+                    "Pergunte 'Por que isso é importante?'",
+                    "Use a resposta para fazer a próxima pergunta 'Por que?'",
+                    "Continue por 9 níveis de 'Por quê?'",
+                    "Reflita sobre os insights descobertos"
+                ]
+            },
+            {
+                name: "Wicked Questions",
+                category: "development",
+                participants: "6-40 pessoas",
+                time: "25 minutos",
+                description: "Articula paradoxos e dilemas centrais para gerar breakthrough thinking.",
+                steps: [
+                    "Identifique tensões ou paradoxos no seu desafio",
+                    "Formule como pergunta começando com 'Como podemos...'",
+                    "Inclua elementos aparentemente contraditórios",
+                    "Teste se a pergunta gera energia e curiosidade",
+                    "Refine até capturar a essência do dilema"
+                ]
+            },
+            {
+                name: "Appreciative Interviews",
+                category: "beginning",
+                participants: "Qualquer número (pares)",
+                time: "60 minutos",
+                description: "Descobre e constrói sobre forças existentes através de storytelling positivo.",
+                steps: [
+                    "Forme pares",
+                    "Cada pessoa entrevista a outra sobre sucessos passados",
+                    "Foque no que funcionou bem",
+                    "Identifique fatores que contribuíram para o sucesso",
+                    "Compartilhe histórias inspiradoras com o grupo"
+                ]
+            },
+            {
+                name: "TRIZ",
+                category: "innovation",
+                participants: "5-40 pessoas",
+                time: "35 minutos",
+                description: "Soluciona contradições impossíveis usando princípios de inovação sistemática.",
+                steps: [
+                    "Defina a contradição claramente",
+                    "Identifique os elementos em conflito",
+                    "Aplique princípios TRIZ relevantes",
+                    "Gere soluções inventivas",
+                    "Teste a viabilidade das soluções"
+                ]
+            },
+            {
+                name: "15% Solutions",
+                category: "development",
+                participants: "Qualquer número",
+                time: "20 minutos",
+                description: "Identifica e foca no que cada pessoa pode fazer autonomamente agora.",
+                steps: [
+                    "Liste todos os aspectos do desafio",
+                    "Identifique o que está dentro da sua área de controle",
+                    "Foque nos 15% que você pode influenciar diretamente",
+                    "Defina primeiros passos concretos",
+                    "Compartilhe comprometimentos com o grupo"
+                ]
+            },
+            {
+                name: "Troika Consulting",
+                category: "development",
+                participants: "Qualquer número (grupos de 3)",
+                time: "30 minutos",
+                description: "Obtém ajuda prática e ideias através de consultoria em trios.",
+                steps: [
+                    "Forme trios: Cliente, Consultores (2)",
+                    "Cliente apresenta desafio (5 min)",
+                    "Consultores fazem perguntas esclarecedoras (5 min)",
+                    "Cliente se afasta, consultores discutem (10 min)",
+                    "Cliente retorna, consultores apresentam ideias (5 min)",
+                    "Todos refletem sobre insights (5 min)"
+                ]
+            },
+            {
+                name: "What, So What, Now What?",
+                category: "closure",
+                participants: "Qualquer número",
+                time: "45 minutos",
+                description: "Estrutura reflexão sobre experiências e planeja próximos passos.",
+                steps: [
+                    "WHAT: O que aconteceu? (Fatos e observações)",
+                    "SO WHAT: E daí? (Padrões, hipóteses, significados)",
+                    "NOW WHAT: E agora? (Implicações e ações futuras)",
+                    "Use 1-2-4-All para cada pergunta",
+                    "Documente insights e compromissos"
+                ]
+            },
+            {
+                name: "Discovery & Action Dialogue",
+                category: "development",
+                participants: "4-12 pessoas",
+                time: "90 minutos",
+                description: "Descobre como melhorar o desempenho através de diálogo estruturado.",
+                steps: [
+                    "Como você sabe quando [situação] está funcionando bem?",
+                    "Quando [situação] funciona bem, o que você faz diferente?",
+                    "O que você precisa para fazer isso mais frequentemente?",
+                    "Que primeiros passos farão diferença?",
+                    "Como você saberá se está progredindo?"
+                ]
+            },
+            {
+                name: "WINFY (What I Need From You)",
+                category: "development",
+                participants: "6-20 pessoas",
+                time: "55 minutos",
+                description: "Esclarece expectativas mútuas e compromissos entre pessoas ou grupos.",
+                steps: [
+                    "Identifique stakeholders importantes",
+                    "Cada pessoa/grupo declara: 'O que preciso de você é...'",
+                    "Receptor responde com que pode/não pode fazer",
+                    "Negocie acordos mútuos",
+                    "Documente compromissos assumidos"
+                ]
+            },
+            {
+                name: "Open Space Technology",
+                category: "innovation",
+                participants: "5-2000 pessoas",
+                time: "½ a 3 dias",
+                description: "Auto-organiza conversas sobre temas complexos seguindo paixões individuais.",
+                steps: [
+                    "Defina tema central amplo",
+                    "Convide participantes a propor sessões",
+                    "Crie agenda colaborativa",
+                    "Lei dos Dois Pés: mova-se livremente",
+                    "Documente conversas e ações"
+                ]
+            },
+            {
+                name: "Shift & Share",
+                category: "closure",
+                participants: "6-150 pessoas",
+                time: "90 minutos",
+                description: "Espalha inovações através de múltiplas rodadas de storytelling.",
+                steps: [
+                    "Identifique sucessos e inovações",
+                    "Forme pequenos grupos diversos",
+                    "Cada pessoa conta sua história (3 min)",
+                    "Grupos identificam elementos comuns",
+                    "Reorganize grupos, repita processo",
+                    "Capture padrões emergentes"
+                ]
+            },
+            {
+                name: "Conversation Café",
+                category: "beginning",
+                participants: "12-1200 pessoas",
+                time: "105 minutos",
+                description: "Engaja grupos grandes em conversas significativas sobre temas importantes.",
+                steps: [
+                    "Forme mesas de 4-5 pessoas",
+                    "Três rodadas de 20 min com perguntas progressivas",
+                    "Uma pessoa permanece, outras migram entre mesas",
+                    "Última rodada: insights e ações",
+                    "Colheita coletiva de aprendizados"
+                ]
+            },
+            {
+                name: "Users Experience Fishbowl",
+                category: "development",
+                participants: "10-50 pessoas",
+                time: "70 minutos",
+                description: "Compartilha experiências autênticas de usuários/clientes com o grupo todo.",
+                steps: [
+                    "3-4 usuários no círculo interno",
+                    "Demais participantes observam no círculo externo",
+                    "Facilitador entrevista usuários sobre experiências",
+                    "Observadores podem fazer perguntas",
+                    "Debrief sobre insights e implicações"
+                ]
+            },
+            {
+                name: "Drawing Together",
+                category: "beginning",
+                participants: "4-30 pessoas",
+                time: "30 minutos",
+                description: "Revela insights através de desenhos simples e compartilhamento visual.",
+                steps: [
+                    "Pose uma pergunta focada",
+                    "Cada pessoa desenha resposta (5 min)",
+                    "Sem palavras, apenas desenhos",
+                    "Compartilhe desenhos em pequenos grupos",
+                    "Identifique temas e padrões visuais"
+                ]
+            },
+            {
+                name: "Design StoryBoard",
+                category: "innovation",
+                participants: "6-20 pessoas",
+                time: "90 minutos",
+                description: "Visualiza e testa ideias através de sequências narrativas ilustradas.",
+                steps: [
+                    "Defina cenário ou jornada do usuário",
+                    "Crie sequência de quadros ilustrados",
+                    "Mostre experiência passo a passo",
+                    "Teste storyboard com outros",
+                    "Refine baseado no feedback"
+                ]
+            },
+            {
+                name: "Celebrity Interview",
+                category: "development",
+                participants: "6-60 pessoas",
+                time: "60 minutos",
+                description: "Ganha perspectivas através de role-play com figuras inspiradoras.",
+                steps: [
+                    "Escolha figura inspiradora relacionada ao tema",
+                    "Participante assume papel da 'celebridade'",
+                    "Grupo entrevista sobre o desafio/tema",
+                    "Mantenha-se no personagem",
+                    "Debrief sobre insights únicos obtidos"
+                ]
+            },
+            {
+                name: "Social Network Webbing",
+                category: "beginning",
+                participants: "10-150 pessoas",
+                time: "45 minutos",
+                description: "Mapeia e fortalece conexões dentro de uma comunidade ou organização.",
+                steps: [
+                    "Todos em círculo com rolo de barbante",
+                    "Primeira pessoa segura ponta, joga rolo para alguém conectado",
+                    "Explica conexão antes de jogar",
+                    "Continue até formar teia visual",
+                    "Reflita sobre densidade e padrões da rede"
+                ]
+            },
+            {
+                name: "Purpose-To-Practice",
+                category: "development",
+                participants: "2-50 pessoas",
+                time: "150 minutos",
+                description: "Alinha propósito organizacional com práticas diárias através de cinco elementos.",
+                steps: [
+                    "PURPOSE: Por que existe este trabalho?",
+                    "PRINCIPLES: Que regras devemos seguir?",
+                    "PARTICIPANTS: Quem está envolvido?",
+                    "STRUCTURE: Como organizamos o trabalho?",
+                    "PRACTICES: Que atividades específicas fazemos?"
+                ]
+            },
+            {
+                name: "World Café",
+                category: "development",
+                participants: "12-1200 pessoas",
+                time: "90-180 minutos",
+                description: "Colhe inteligência coletiva através de conversas cruzadas em múltiplas mesas.",
+                steps: [
+                    "Prepare ambiente acolhedor (mesas de 4-5)",
+                    "Três rodadas de 20-30 min",
+                    "Perguntas que se aprofundam progressivamente",
+                    "Hospedeiros permanecem, outros viajam",
+                    "Colheita visual dos insights finais"
+                ]
+            },
+            {
+                name: "Critical Uncertainties",
+                category: "innovation",
+                participants: "6-35 pessoas",
+                time: "90 minutos",
+                description: "Desenvolve estratégias através de exploração de cenários futuros.",
+                steps: [
+                    "Identifique incertezas críticas para o futuro",
+                    "Selecione duas mais importantes e independentes",
+                    "Crie matriz 2x2 com quatro cenários",
+                    "Desenvolva estratégias para cada cenário",
+                    "Identifique ações robustas para todos cenários"
+                ]
+            },
+            {
+                name: "Agreement-Certainty Matrix",
+                category: "development",
+                participants: "5-20 pessoas",
+                time: "30 minutos",
+                description: "Classifica decisões baseado em nível de acordo e certeza para escolher abordagem adequada.",
+                steps: [
+                    "Crie matriz: Acordo (baixo-alto) x Certeza (baixa-alta)",
+                    "Posicione questões/decisões na matriz",
+                    "Quadrante Simple: melhores práticas",
+                    "Quadrante Complicated: boas práticas",
+                    "Quadrante Complex: práticas emergentes",
+                    "Quadrante Chaos: práticas novas"
+                ]
+            },
+            {
+                name: "Simple Ethnography",
+                category: "development",
+                participants: "2-10 pessoas",
+                time: "4+ horas",
+                description: "Compreende contexto real através de observação direta no campo.",
+                steps: [
+                    "Defina quem/onde observar",
+                    "Vá ao local real de ação",
+                    "Observe comportamentos sem julgar",
+                    "Faça perguntas abertas sobre experiências",
+                    "Identifique padrões e surpresas",
+                    "Sintetize insights para ação"
+                ]
+            },
+            {
+                name: "Integrated~Autonomy",
+                category: "development",
+                participants: "5-35 pessoas",
+                time: "90 minutos",
+                description: "Equilibra liberdade individual com coordenação de grupo através de acordos mínimos.",
+                steps: [
+                    "Identifique onde precisa de coordenação",
+                    "Defina especificações mínimas necessárias",
+                    "Máxima liberdade dentro desses parâmetros",
+                    "Teste na prática",
+                    "Ajuste especificações conforme aprendizado"
+                ]
+            },
+            {
+                name: "Helping Heuristics",
+                category: "development",
+                participants: "6-30 pessoas",
+                time: "55 minutos",
+                description: "Pratica dar e receber ajuda através de três perguntas simples.",
+                steps: [
+                    "Forme trios",
+                    "Pessoa com desafio responde:",
+                    "'O que você fez até agora?'",
+                    "'O que você pode fazer em seguida?'",
+                    "'Como posso ajudar você?'",
+                    "Helpers ouvem e oferecem ajuda específica"
+                ]
+            },
+            {
+                name: "User Story Mapping",
+                category: "innovation",
+                participants: "4-15 pessoas",
+                time: "4+ horas",
+                description: "Visualiza jornada do usuário para priorizar funcionalidades e releases.",
+                steps: [
+                    "Mapeie atividades principais do usuário",
+                    "Quebre em tarefas específicas",
+                    "Organize cronologicamente",
+                    "Priorize por valor/esforço",
+                    "Defina releases incrementais"
+                ]
+            },
+            {
+                name: "Heard, Seen, Respected",
+                category: "closure",
+                participants: "Qualquer número",
+                time: "35 minutos",
+                description: "Cria encerramento honesto explorando experiências positivas e negativas.",
+                steps: [
+                    "Forme pequenos grupos diversos",
+                    "Compartilhe quando se sentiu:",
+                    "HEARD (ouvido e compreendido)",
+                    "SEEN (reconhecido e valorizado)",
+                    "RESPECTED (respeitado e incluído)",
+                    "Identifique padrões e aprendizados"
+                ]
+            },
+            {
+                name: "Surprise Journeys",
+                category: "innovation",
+                participants: "6-20 pessoas",
+                time: "75 minutos",
+                description: "Descobre inovações através do compartilhamento de sucessos inesperados.",
+                steps: [
+                    "Cada pessoa identifica sucesso surpreendente",
+                    "Conte história enfatizando elementos inesperados",
+                    "Grupo identifica fatores que possibilitaram surpresa",
+                    "Extraia princípios aplicáveis",
+                    "Planeje como cultivar mais surpresas positivas"
+                ]
+            },
+            {
+                name: "Improv Prototyping",
+                category: "innovation",
+                participants: "8-40 pessoas",
+                time: "70 minutos",
+                description: "Desenvolve soluções através de representação improvisada e iteração rápida.",
+                steps: [
+                    "Defina cenário ou situação",
+                    "Grupo improvisa primeira versão",
+                    "Audiência oferece uma palavra de feedback",
+                    "Improvise nova versão incorporando feedback",
+                    "Repita 3-4 ciclos",
+                    "Capture insights emergentes"
+                ]
+            },
+            {
+                name: "Min Specs",
+                category: "development",
+                participants: "4-20 pessoas",
+                time: "35 minutos",
+                description: "Define especificações mínimas necessárias para liberar máxima criatividade.",
+                steps: [
+                    "Liste todas regras/restrições atuais",
+                    "Para cada uma, pergunte: 'É absolutamente necessária?'",
+                    "Elimine regras desnecessárias",
+                    "Mantenha apenas especificações mínimas",
+                    "Teste na prática e ajuste"
+                ]
+            },
+            {
+                name: "Fishbowl",
+                category: "development",
+                participants: "6-50 pessoas",
+                time: "45-90 minutos",
+                description: "Facilita diálogo em grupo grande através de conversas focadas observadas.",
+                steps: [
+                    "Círculo interno: 3-7 cadeiras para conversação",
+                    "Círculo externo: observadores silenciosos",
+                    "Uma cadeira sempre vazia para novos participantes",
+                    "Participantes entram/saem livremente",
+                    "Debrief coletivo sobre insights"
+                ]
+            },
+            {
+                name: "Generative Relationships STAR",
+                category: "closure",
+                participants: "4-12 pessoas",
+                time: "90 minutos",
+                description: "Fortalece relacionamentos através de feedback estruturado em quatro dimensões.",
+                steps: [
+                    "STOP: O que devemos parar de fazer?",
+                    "TRY: O que devemos experimentar?",
+                    "ADD: O que devemos fazer mais?",
+                    "RESOURCES: Que recursos precisamos?",
+                    "Cada pessoa recebe feedback em todas dimensões"
+                ]
+            }
+        ];
+
+        let currentIndex = 0;
+        let filteredStructures = [...structures];
+        let isFlipped = false;
+
+        function updateCard() {
+            const structure = filteredStructures[currentIndex];
+            const cardContent = document.getElementById('cardContent');
+            const counter = document.getElementById('counter');
+            
+            counter.textContent = `Carta ${currentIndex + 1} de ${filteredStructures.length}`;
+            
+            cardContent.innerHTML = `
+                <h3>${structure.name}</h3>
+                <div class="category">${getCategoryName(structure.category)}</div>
+                <div class="participants">
+                    <strong>👥 Participantes:</strong> ${structure.participants}
+                </div>
+                <div class="time">
+                    <strong>⏱️ Tempo:</strong> ${structure.time}
+                </div>
+                <div class="description">
+                    ${structure.description}
+                </div>
+                <div class="steps">
+                    <h4>📋 Como fazer:</h4>
+                    <ol>
+                        ${structure.steps.map(step => `<li>${step}</li>`).join('')}
+                    </ol>
+                </div>
+            `;
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'beginning': '🚀 Início',
+                'development': '⚡ Desenvolvimento', 
+                'closure': '🎯 Fechamento',
+                'innovation': '💡 Inovação'
+            };
+            return categories[category] || category;
+        }
+
+        function flipCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+            
+            if (isFlipped && currentIndex === 0) {
+                setTimeout(() => {
+                    updateCard();
+                }, 300);
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < filteredStructures.length - 1) {
+                currentIndex++;
+                updateCard();
+                if (!isFlipped) flipCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+                if (!isFlipped) flipCard();
+            }
+        }
+
+        function drawRandomCard() {
+            const randomIndex = Math.floor(Math.random() * filteredStructures.length);
+            currentIndex = randomIndex;
+            updateCard();
+            if (!isFlipped) flipCard();
+        }
+
+        function toggleFilters() {
+            const filters = document.getElementById('filters');
+            filters.style.display = filters.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function filterCards(category) {
+            // Atualiza botões ativos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filtra estruturas
+            if (category === 'all') {
+                filteredStructures = [...structures];
+            } else {
+                filteredStructures = structures.filter(s => s.category === category);
+            }
+            
+            // Reset para primeira carta da categoria filtrada
+            currentIndex = 0;
+            updateCard();
+            if (!isFlipped) flipCard();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    e.preventDefault();
+                    nextCard();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    prevCard();
+                    break;
+                case 'r':
+                case 'R':
+                    e.preventDefault();
+                    drawRandomCard();
+                    break;
+                case 'Enter':
+                    e.preventDefault();
+                    flipCard();
+                    break;
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCard();
+        });
+    </script>
+</body>
+</html>
